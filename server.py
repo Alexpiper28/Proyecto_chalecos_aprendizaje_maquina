@@ -86,6 +86,17 @@ def upload_model():
 def get_modelo_actual():
     return jsonify({"modelo_actual": os.path.basename(modelo_actual)})
 
+@app.route("/", methods=["GET"])
+def home():
+    return """
+    <h1>Servidor de detección de chalecos funcionando correctamente ✅</h1>
+    <p>Usa las rutas disponibles:</p>
+    <ul>
+        <li><b>POST</b> /detect → para enviar imágenes y detectar chalecos<>
+        <li><b>POST</b> /upload_model → para subir un nuevo modelo YOLO</li>
+        <li><b>GET</b> /modelo_actual → para consultar el modelo actual</li>
+    </ul>
+    """
 
 # === Iniciar servidor ===
 if __name__ == "__main__":
