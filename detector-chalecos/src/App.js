@@ -13,7 +13,7 @@ function App() {
 
   // 📁 Estados para manejo de modelos
   const [selectedFile, setSelectedFile] = useState(null);
-  const [modelName, setModelName] = useState("modelo_entrenado/chaleco_detection/weights/epoch20.pt");
+  const [modelName, setModelName] = useState("modelos_entrenados/epoch20.pt");
 
   // Iniciar cámara
   useEffect(() => {
@@ -36,7 +36,7 @@ function App() {
   const detectar = async () => {
     const image = captureFrame().split(",")[1];
     try {
-      const res = await axios.post("http://localhost:5000/detect", { image });
+      const res = await axios.post("http://settinel.lat/detect", { image });
       setDetections(res.data.detections);
       setImageData(res.data.image);
 
@@ -75,7 +75,7 @@ function App() {
     formData.append("file", selectedFile);
 
     try {
-      const res = await axios.post("http://localhost:5000/upload_model", formData, {
+      const res = await axios.post("http://settinel.lat/upload_model", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       alert(res.data.message);
@@ -90,7 +90,7 @@ function App() {
   useEffect(() => {
     const fetchModelName = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/modelo_actual");
+        const res = await axios.get("http://settinel.lat/modelo_actual");
         if (res.data.modelo_actual) setModelName(res.data.modelo_actual);
       } catch (err) {
         console.warn("No se pudo obtener el modelo actual:", err);
